@@ -24,7 +24,7 @@ export function Layout({ children }: LayoutProps) {
                 <div className="w-48 h-48 lg:w-64 lg:h-64 rounded-full overflow-hidden border-4 border-white relative z-10">
                    {/* Replace with actual user photo if provided later. Using a professional avatar for now */}
                    <img 
-                      src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&h=400&fit=crop&q=80" 
+                      src="/profile.jpg" 
                       alt="Yeswanth Sivarathri" 
                       className="w-full h-full object-cover"
                    />

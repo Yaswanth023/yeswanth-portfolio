@@ -1,55 +1,60 @@
-import { motion } from "framer-motion";
-import { useProjects } from "@/hooks/use-portfolio";
-import { ProjectCard } from "@/components/ProjectCard";
-import { Skeleton } from "@/components/ui/skeleton";
-import { AlertCircle } from "lucide-react";
-import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
-
 export default function Works() {
-  const { data: projects, isLoading, error } = useProjects();
+  const projects = [
+    {
+      title: "Driver Fatigue Detection System",
+      desc: "AI system that detects driver drowsiness using OpenCV and alerts in real time.",
+      link: "https://drive.google.com/drive/folders/12vUkwvdBkA3YwDmlqXwBWGCN-NI4eKEf?usp=drive_link"
+    },
+    {
+      title: "Personal Portfolio Website",
+      desc: "React + Vite portfolio showcasing my skills and projects.",
+      link: "https://drive.google.com/"
+    },
+    {
+      title: "UI/UX Design Projects",
+      desc: "Mobile app UI designs created in Figma.",
+      link: "https://drive.google.com/"
+    }
+  ];
 
   return (
-    <div className="h-full flex flex-col">
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.5 }}
-        className="mb-8"
-      >
-        <h2 className="text-3xl md:text-4xl font-bold font-display mb-4 flex items-center gap-3">
-          My Works <span className="w-20 h-1 bg-primary rounded-full"></span>
-        </h2>
-        <p className="text-muted-foreground">
-          Recent projects showcasing my journey in Full Stack and AI.
-        </p>
-      </motion.div>
+    <div style={{ padding: "40px" }}>
+      <h2>My Works</h2>
 
-      <div className="flex-grow overflow-y-auto pr-2 pb-4 -mr-2">
-        {isLoading ? (
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-            {Array.from({ length: 4 }).map((_, i) => (
-              <Skeleton key={i} className="h-64 rounded-2xl w-full" />
-            ))}
+      <div style={{
+        display: "grid",
+        gridTemplateColumns: "repeat(auto-fit,minmax(260px,1fr))",
+        gap: "20px",
+        marginTop: "20px"
+      }}>
+        {projects.map((p, i) => (
+          <div key={i} style={{
+            padding: "20px",
+            background: "#f5f7ff",
+            borderRadius: "12px",
+            boxShadow: "0 10px 20px rgba(0,0,0,0.05)"
+          }}>
+            <h3>{p.title}</h3>
+            <p>{p.desc}</p>
+
+            <a
+              href={p.link}
+              target="_blank"
+              style={{
+                display: "inline-block",
+                marginTop: "10px",
+                padding: "8px 15px",
+                background: "#4169ff",
+                color: "white",
+                borderRadius: "6px",
+                textDecoration: "none",
+                fontSize: "14px"
+              }}
+            >
+              View Proof →
+            </a>
           </div>
-        ) : error ? (
-          <Alert variant="destructive">
-            <AlertCircle className="h-4 w-4" />
-            <AlertTitle>Error</AlertTitle>
-            <AlertDescription>Failed to load projects. Please try again later.</AlertDescription>
-          </Alert>
-        ) : (
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 pb-6">
-            {projects?.map((project, index) => (
-              <ProjectCard key={project.id} project={project} index={index} />
-            ))}
-            
-            {!projects?.length && (
-              <div className="col-span-full text-center py-20 text-muted-foreground">
-                No projects found.
-              </div>
-            )}
-          </div>
-        )}
+        ))}
       </div>
     </div>
   );

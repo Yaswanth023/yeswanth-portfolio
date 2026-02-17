@@ -27,15 +27,30 @@ export default function Home() {
         </p>
         
         <div className="flex flex-col sm:flex-row gap-4 mb-10">
-          <Link href="/contact">
-            <Button size="lg" className="text-base h-12 px-8 rounded-full shadow-lg shadow-primary/25 hover:shadow-primary/40 hover:-translate-y-0.5 transition-all">
-              Contact Me <ArrowRight className="ml-2 w-4 h-4" />
-            </Button>
-          </Link>
-          <Button variant="outline" size="lg" className="text-base h-12 px-8 rounded-full border-2 hover:bg-muted/50">
-            Download CV <Download className="ml-2 w-4 h-4" />
-          </Button>
-        </div>
+  <Link href="/contact">
+    <Button size="lg" className="text-base h-12 px-8 rounded-full shadow-lg shadow-primary/25 hover:shadow-primary/40 hover:-translate-y-0.5 transition-all">
+      Contact Me <ArrowRight className="ml-2 w-4 h-4" />
+    </Button>
+  </Link>
+
+  {/* Download Resume */}
+  <a href="/resume.pdf" download>
+    <Button variant="outline" size="lg" className="text-base h-12 px-8 rounded-full border-2 hover:bg-muted/50">
+      Download CV <Download className="ml-2 w-4 h-4" />
+    </Button>
+  </a>
+
+  {/* GitHub Link */}
+  <a
+    href="https://github.com/yaswanth02"
+    target="_blank"
+  >
+    <Button variant="outline" size="lg" className="text-base h-12 px-8 rounded-full border-2 hover:bg-muted/50">
+      GitHub
+    </Button>
+  </a>
+</div>
+
 
         <SocialLinks />
       </motion.div>
